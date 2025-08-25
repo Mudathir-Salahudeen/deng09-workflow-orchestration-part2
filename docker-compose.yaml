@@ -1,0 +1,26 @@
+version: '3'
+
+services:
+  airflow:
+    image: airflowimage2:latest
+    container_name: airflowContainer
+    volumes:
+      - ./airflow:/opt/airflow
+    ports:
+      - "8080:8080"
+    environment:
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False   # optional: disables example DAGs
+    command: airflow standalone
+
+  postgres:
+    image: postgres:15
+    container_name: postgresContainer
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow_db
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
